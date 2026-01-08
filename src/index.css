@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dreamy Cosmetics Palette */
+    --background: 30 30% 98%;
+    --foreground: 350 25% 15%;
+
+    --card: 30 40% 99%;
+    --card-foreground: 350 25% 15%;
+
+    --popover: 30 40% 99%;
+    --popover-foreground: 350 25% 15%;
+
+    /* Rose Gold Primary */
+    --primary: 15 60% 65%;
+    --primary-foreground: 30 30% 98%;
+
+    /* Soft Blush Secondary */
+    --secondary: 350 30% 95%;
+    --secondary-foreground: 350 25% 25%;
+
+    /* Cream Muted */
+    --muted: 35 30% 94%;
+    --muted-foreground: 350 15% 45%;
+
+    /* Champagne Accent */
+    --accent: 40 50% 90%;
+    --accent-foreground: 350 25% 20%;
+
+    /* Burgundy Destructive */
+    --destructive: 350 70% 45%;
+    --destructive-foreground: 30 30% 98%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 90%;
+    --ring: 15 60% 65%;
+
+    --radius: 1rem;
+
+    /* Custom Cosmetics Tokens */
+    --rose-gold: 15 60% 65%;
+    --rose-gold-light: 15 50% 85%;
+    --blush: 350 40% 92%;
+    --champagne: 40 45% 92%;
+    --cream: 35 35% 96%;
+    --burgundy: 350 65% 35%;
+    --gold: 40 70% 55%;
+
+    /* Gradients */
+    --gradient-rose: linear-gradient(135deg, hsl(15 60% 70%) 0%, hsl(350 50% 75%) 100%);
+    --gradient-dreamy: linear-gradient(180deg, hsl(350 40% 97%) 0%, hsl(40 45% 95%) 50%, hsl(15 40% 92%) 100%);
+    --gradient-shimmer: linear-gradient(90deg, transparent 0%, hsl(40 70% 85% / 0.5) 50%, transparent 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.9) 0%, hsl(350 30% 98% / 0.7) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(350 30% 70% / 0.15);
+    --shadow-elevated: 0 8px 32px -8px hsl(350 30% 50% / 0.2);
+    --shadow-glow: 0 0 40px -10px hsl(15 60% 65% / 0.4);
+    --shadow-card: 0 2px 12px -2px hsl(350 20% 60% / 0.1);
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 30 30% 98%;
+    --sidebar-foreground: 350 25% 20%;
+    --sidebar-primary: 15 60% 65%;
+    --sidebar-primary-foreground: 30 30% 98%;
+    --sidebar-accent: 350 30% 95%;
+    --sidebar-accent-foreground: 350 25% 20%;
+    --sidebar-border: 35 25% 88%;
+    --sidebar-ring: 15 60% 65%;
+  }
+
+  .dark {
+    --background: 350 20% 8%;
+    --foreground: 30 30% 95%;
+
+    --card: 350 18% 12%;
+    --card-foreground: 30 30% 95%;
+
+    --popover: 350 18% 12%;
+    --popover-foreground: 30 30% 95%;
+
+    --primary: 15 55% 60%;
+    --primary-foreground: 350 20% 8%;
+
+    --secondary: 350 20% 18%;
+    --secondary-foreground: 30 30% 90%;
+
+    --muted: 350 15% 20%;
+    --muted-foreground: 30 20% 65%;
+
+    --accent: 40 30% 20%;
+    --accent-foreground: 30 30% 90%;
+
+    --destructive: 350 60% 50%;
+    --destructive-foreground: 30 30% 98%;
+
+    --border: 350 15% 20%;
+    --input: 350 15% 20%;
+    --ring: 15 55% 60%;
+
+    --rose-gold: 15 55% 60%;
+    --rose-gold-light: 15 40% 25%;
+    --blush: 350 25% 15%;
+    --champagne: 40 25% 18%;
+    --cream: 35 20% 12%;
+    --burgundy: 350 50% 55%;
+    --gold: 40 60% 50%;
+
+    --gradient-rose: linear-gradient(135deg, hsl(15 50% 40%) 0%, hsl(350 40% 35%) 100%);
+    --gradient-dreamy: linear-gradient(180deg, hsl(350 20% 10%) 0%, hsl(40 20% 12%) 50%, hsl(15 25% 15%) 100%);
+
+    --sidebar-background: 350 20% 10%;
+    --sidebar-foreground: 30 30% 90%;
+    --sidebar-primary: 15 55% 60%;
+    --sidebar-primary-foreground: 350 20% 8%;
+    --sidebar-accent: 350 20% 18%;
+    --sidebar-accent-foreground: 30 30% 90%;
+    --sidebar-border: 350 15% 20%;
+    --sidebar-ring: 15 55% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background: var(--gradient-dreamy);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply rounded-2xl border border-white/20;
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Rose Gold Button */
+  .btn-rose-gold {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300;
+    background: var(--gradient-rose);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-rose-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-rose-gold:active {
+    transform: translateY(0);
+  }
+
+  /* Product Card */
+  .product-card {
+    @apply rounded-3xl overflow-hidden transition-all duration-500;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Tab Bar Item */
+  .tab-item {
+    @apply flex flex-col items-center gap-1 py-2 px-4 rounded-2xl transition-all duration-300;
+  }
+
+  .tab-item.active {
+    background: hsl(var(--rose-gold-light));
+    color: hsl(var(--primary));
+  }
+
+  /* Shimmer Animation */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-shimmer);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      left: 100%;
+    }
+  }
+
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Pulse Glow */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px -5px hsl(var(--rose-gold) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 30px -5px hsl(var(--rose-gold) / 0.6);
+    }
+  }
+
+  /* Heart Animation */
+  .heart-pop {
+    animation: heart-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes heart-pop {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.3);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Cart Badge */
+  .cart-badge {
+    @apply absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs font-semibold flex items-center justify-center;
+    background: hsl(var(--burgundy));
+    color: hsl(var(--primary-foreground));
+    animation: badge-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes badge-pop {
+    0% {
+      transform: scale(0);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Dreamy Background Blobs */
+  .blob {
+    @apply absolute rounded-full opacity-30 blur-3xl;
+    background: hsl(var(--rose-gold));
+    animation: blob-float 8s ease-in-out infinite;
+  }
+
+  @keyframes blob-float {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(20px, -20px) scale(1.1);
+    }
+    66% {
+      transform: translate(-10px, 10px) scale(0.95);
+    }
+  }
+
+  /* Mobile Screen Container */
+  .mobile-screen {
+    @apply max-w-md mx-auto min-h-screen relative overflow-hidden;
+    background: var(--gradient-dreamy);
+  }
+
+  /* Category Pill */
+  .category-pill {
+    @apply px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap;
+    background: hsl(var(--cream));
+    color: hsl(var(--muted-foreground));
+  }
+
+  .category-pill.active {
+    background: var(--gradient-rose);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Rating Stars */
+  .star-filled {
+    color: hsl(var(--gold));
+  }
+
+  .star-empty {
+    color: hsl(var(--border));
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--rose-gold-light));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--rose-gold));
+}
